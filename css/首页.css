@@ -1,0 +1,516 @@
+body {
+    background-color: rgb(59, 45, 72);
+}
+
+header {
+    height: 60px;
+    background: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(59,45,72,0.95) 100%);
+    display: flex;
+    padding: 0 20px;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.logo img {
+    height: 60px;
+    width: 120px;
+    transition: transform 0.3s ease;
+}
+.logo img:hover {
+    transform: scale(1.05);
+}
+.list ul {
+    width: 750px;
+    display: flex;
+    margin-left: 20px;
+}
+.list ul li {
+    width: 100px;
+    height: 60px;
+    margin-left: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.list li a {
+    color: rgba(255,255,255,0.8);
+    transition: all 0.3s ease;
+    padding: 8px 15px;
+    border-radius: 20px;
+    position: relative;
+}
+.list li a:hover {
+    color: aqua;
+    transform: translateY(-2px);
+    background: rgba(255,255,255,0.1);
+}
+.list li a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: aqua;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+.list li a:hover::after {
+    width: 80%;
+}
+.search {
+    width: 500px;
+    margin-left: 200px;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+.search input {
+    width: 250px;
+    height: 30px;
+    border-radius: 30px;
+    padding-left: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    transition: all 0.3s ease;
+}
+.search input:focus {
+    outline: none;
+    background: rgba(255,255,255,0.2);
+    box-shadow: 0 0 10px rgba(0,255,255,0.2);
+}
+.search input::placeholder {
+    color: rgba(255,255,255,0.5);
+}
+.search button {
+    padding: 6px 15px;
+    border: none;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.search button:hover {
+    background: aqua;
+    transform: translateY(-2px);
+}
+.search a {
+    color: #fff;
+    font-size: 14px;
+}
+.wrapper {
+    margin: 0 auto;
+    width: 1300px;
+    overflow: hidden;
+}
+
+/* 主要内容区域优化 */
+.main {
+    position: relative;
+    height: 320px;
+    border: none;
+    margin-top: 15px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* 轮播图区域样式 */
+.slider {
+    width: 700px;
+    height: 320px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px 0 0 15px;
+}
+
+.slider-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.slider-container img {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    object-fit: cover;
+}
+
+.slider-container img.active {
+    opacity: 1;
+}
+
+/* 轮播图指示点 */
+.slider-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+}
+
+.slider-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.slider-dot.active {
+    background: #fff;
+    transform: scale(1.2);
+}
+
+/* 轮播图按钮 */
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 20px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    opacity: 0;
+}
+
+.slider:hover .slider-btn {
+    opacity: 1;
+}
+
+.slider-btn:hover {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.prev {
+    left: 20px;
+}
+
+.next {
+    right: 20px;
+}
+
+/* 文本区域优化 */
+.main .txt {
+    height: 280px;
+    width: 520px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(221, 160, 221, 0.8), rgba(59, 45, 72, 0.8));
+    backdrop-filter: blur(8px);
+    position: absolute;
+    top: 20px;
+    right: 50px;
+    color: #fff;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    transition: all 0.5s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+.main .txt::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent
+    );
+    transition: 0.5s;
+}
+
+.txt p {
+    font-family: "华文行楷";
+    font-size: 34px;
+    text-align: center;
+    line-height: 280px;
+    transition: all 0.5s ease;
+    position: relative;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.txt:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+    background: linear-gradient(135deg, rgba(221, 160, 221, 0.9), rgba(59, 45, 72, 0.9));
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.txt:hover::before {
+    left: 100%;
+}
+
+.txt:hover p {
+    transform: scale(1.05);
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4);
+    color: #fff;
+}
+
+/* 标题区域优化 */
+.title {
+    height: 50px;
+    display: flex;
+    background: linear-gradient(45deg, rgba(0, 0, 0, 0.8), rgba(59, 45, 72, 0.8));
+    justify-content: space-between;
+    padding: 0 20px;
+    margin-top: 25px;
+    border-radius: 10px;
+    align-items: center;
+}
+
+.title h2 {
+    color: #fff;
+    font-size: 32px;
+    font-weight: 400;
+}
+
+.title a {
+    color: #fff;
+    padding: 8px 15px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.title a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(5px);
+}
+
+/* 新闻区域优化 */
+.news .hua {
+    margin-top: 20px;
+    display: flex;
+    gap: 30px;
+}
+
+/* 新闻区域右侧轮播图样式 */
+.news .right {
+    width: 500px;
+    height: 300px;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+.news-slider {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.news-slider-container {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.news-slider-container img {
+    min-width: 500px;
+    height: 300px;
+    object-fit: cover;
+}
+
+/* 左侧新闻样式优化 */
+.hua .left {
+    flex: 1;
+}
+
+.hua .left .cap {
+    padding: 20px;
+    margin-bottom: 30px;
+    background: linear-gradient(to right, 
+        rgba(147, 112, 219, 0.6), 
+        rgba(221, 160, 221, 0.6)
+    );
+    border-radius: 15px;
+    transition: all 0.4s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    color: #fff;
+}
+
+.hua .left .cap:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    background: linear-gradient(to right, 
+        rgba(147, 112, 219, 0.8), 
+        rgba(221, 160, 221, 0.8)
+    );
+}
+
+.hua .left .cap strong {
+    cursor: pointer;
+    color: #fff;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.subscribe .what {
+    margin-top: 40px;
+}
+.subscribe .what ul {
+    display: flex;
+    justify-content: space-between;
+}
+.subscribe .what ul li {
+    height: 450px;
+    width: 300px;
+    border-radius: 20px;
+    transition: all 0.4s ease;
+    padding-bottom: 20px;
+}
+.subscribe .what ul li:hover {
+    transform: translateY(-5px);
+}
+.subscribe .what ul li .biaoti {
+    line-height: 40px;
+    text-align: center;
+    margin-bottom: 20px;
+    border-radius: 20px;
+    padding: 8px;
+    background: linear-gradient(135deg, rgba(147, 112, 219, 0.4), rgba(221, 160, 221, 0.4));
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+.subscribe .what ul li:hover .biaoti {
+    background: linear-gradient(135deg, rgba(147, 112, 219, 0.7), rgba(221, 160, 221, 0.7));
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+.biaoti h3 {
+    color: #fff;
+    font-size: 22px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+.subscribe .what ul li:hover .biaoti h3 {
+    color: #fff;
+    transform: scale(1.05);
+}
+.neirong {
+    height: 350px;
+    width: 300px;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(221, 160, 221, 0.2);
+    border-radius: 20px;
+    color: rgba(255, 255, 255, 0.8);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+    overflow-y: auto;
+}
+.subscribe .what ul li:hover .neirong {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(221, 160, 221, 0.4);
+    box-shadow: inset 0 0 20px rgba(221, 160, 221, 0.1);
+}
+.neirong p {
+    line-height: 1.7;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+.neirong hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(221, 160, 221, 0.3), transparent);
+    margin: 12px 0;
+}
+
+/* 自定义滚动条样式 */
+.neirong::-webkit-scrollbar {
+    width: 6px;
+}
+
+.neirong::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 3px;
+}
+
+.neirong::-webkit-scrollbar-thumb {
+    background: rgba(221, 160, 221, 0.3);
+    border-radius: 3px;
+}
+
+.neirong::-webkit-scrollbar-thumb:hover {
+    background: rgba(221, 160, 221, 0.5);
+}
+
+footer {
+    color: rgba(255, 255, 255, 0.8);
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 50px;
+    background: linear-gradient(45deg, rgba(0, 0, 0, 0.8), rgba(59, 45, 72, 0.8));
+}
+
+/* Focus区域样式 */
+.focus .content {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.focus .content > div {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 20px;
+    transition: all 0.4s ease;
+    overflow: hidden;
+}
+
+.focus .content > div:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.focus .content img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    transition: all 0.4s ease;
+}
+
+.focus .content > div:hover img {
+    transform: scale(1.1);
+}
+
+.focus .content strong {
+    display: block;
+    color: #fff;
+    font-size: 20px;
+    margin: 15px 0;
+    font-weight: 600;
+}
+
+.focus .content p {
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+    font-size: 15px;
+    text-align: justify;
+}
+

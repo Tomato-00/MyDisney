@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新用户注册</title>
+    <style>
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(59,45,72,0.95) 100%);;
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+        }
+        h1 {
+            color: #fff;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        form {
+            background: rgba(255,255,255,0.12);
+            padding: 32px 40px;
+            border-radius: 18px;
+            box-shadow: 0 4px 24px rgba(75,0,110,0.18);
+            backdrop-filter: blur(2px);
+        }
+        table {
+            color: #fff;
+            font-size: 1.1em;
+        }
+        input[type="text"], input[type="password"] {
+            width: 180px;
+            padding: 8px 10px;
+            border: none;
+            border-radius: 6px;
+            margin: 4px 0;
+            background: rgba(255,255,255,0.7);
+            color: #4b006e;
+            font-size: 1em;
+            outline: none;
+            transition: box-shadow 0.2s;
+        }
+        input[type="text"]:focus, input[type="password"]:focus {
+            box-shadow: 0 0 0 2px #8f5cff;
+        }
+        input[type="submit"], input[type="reset"] {
+            background: linear-gradient(90deg, #6a1b9a 0%, #1b0844 100%);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 24px;
+            font-size: 1em;
+            cursor: pointer;
+            margin: 8px 0;
+            transition: background 0.2s, transform 0.2s;
+        }
+        input[type="submit"]:hover, input[type="reset"]:hover {
+            background: linear-gradient(90deg, #2c1362 0%, #020004 100%);
+            transform: translateY(-2px) scale(1.04);
+        }
+    </style>
+</head>
+<body>
+    <h1>新用户注册</h1>
+    <form id="registerForm" action="" autocomplete="off">
+        <table>
+            <tr>
+                <td>手机号：</td>
+                <td><input type="text" name="phone"></td>
+            </tr>
+            <tr>
+                <td>电子邮箱：</td>
+                <td><input type="text" name="email"></td>
+            </tr>
+            <tr>
+                <td>设置用户名：</td>
+                <td><input type="text" name="username"></td>
+            </tr>
+            <tr>
+                <td>设置密码：</td>
+                <td><input type="password" name="password"></td>
+            </tr>
+            <tr>
+                <td>确认密码：</td>
+                <td><input type="password" name="confirm"></td>
+            </tr>
+            <tr>
+                <td><input type="submit" value="注册"></td>
+                <td><input type="reset" value="重置"></td>
+            </tr>
+        </table>
+    </form>
+    <script>
+        document.getElementById('registerForm').onsubmit = function(e) {
+            e.preventDefault();
+            alert('注册成功');
+            this.reset();
+        };
+    </script>
+</body>
+</html>

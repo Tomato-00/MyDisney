@@ -1,0 +1,382 @@
+body {
+    background-color: rgb(59, 45, 72);
+}
+header {
+    height: 60px;
+    background: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(59,45,72,0.95) 100%);
+    display: flex;
+    padding: 0 20px;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.logo img {
+    height: 60px;
+    width: 120px;
+    transition: transform 0.3s ease;
+}
+.logo img:hover {
+    transform: scale(1.05);
+}
+.list ul {
+    width: 750px;
+    display: flex;
+    margin-left: 20px;
+}
+.list ul li {
+    width: 100px;
+    height: 60px;
+    margin-left: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.list li a {
+    color: rgba(255,255,255,0.8);
+    transition: all 0.3s ease;
+    padding: 8px 15px;
+    border-radius: 20px;
+    position: relative;
+}
+.list li a:hover {
+    color: aqua;
+    transform: translateY(-2px);
+    background: rgba(255,255,255,0.1);
+}
+.list li a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: aqua;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+.list li a:hover::after {
+    width: 80%;
+}
+.search {
+    width: 500px;
+    margin-left: 200px;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+.search input {
+    width: 250px;
+    height: 30px;
+    border-radius: 30px;
+    padding-left: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    transition: all 0.3s ease;
+}
+.search input:focus {
+    outline: none;
+    background: rgba(255,255,255,0.2);
+    box-shadow: 0 0 10px rgba(0,255,255,0.2);
+}
+.search input::placeholder {
+    color: rgba(255,255,255,0.5);
+}
+.search button {
+    padding: 6px 15px;
+    border: none;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.search button:hover {
+    background: aqua;
+    transform: translateY(-2px);
+}
+.search a {
+    color: #fff;
+    font-size: 14px;
+}
+.wrapper {
+    margin: 0 auto;
+    width: 1300px;
+}
+.banner {
+    display: flex;
+}
+.banner .brief {
+    width: 600px;
+    height: 300px;
+    text-align: center;
+    margin-top: 50px;
+    margin-left: 50px;
+}
+.banner .brief p {
+    font-family: Brush Script MT;
+    font-size: 32px;
+    color: #fff;
+}
+
+
+.banner img {
+    width: 90%;
+    height: 90%;
+    animation: unfold 3s;
+    margin-left: 100px;
+    margin-top: 20px;
+}
+@keyframes unfold {
+    from {
+        transform: scale(0.1);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+.title {
+    height: 50px;
+    display: flex;
+    background: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(59,45,72,0.9) 100%);
+    justify-content: space-between;
+    padding-left: 20px;
+    transition: all 0.3s ease;
+}
+
+.title:hover {
+    background: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(59,45,72,0.7) 100%);
+}
+
+.title h2 {
+    align-content: center;
+    color: #fff;
+    font-size: 32px;
+    font-weight: 400;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.title a {
+    align-content: center;
+    color: #fff;
+    padding-right: 20px;
+    transition: color 0.3s ease;
+}
+
+.title a:hover {
+    color: aqua;
+}
+
+.foryou {
+    height: 400px;
+    margin-top: 20px;
+}
+
+.foryou .pic {
+    position: relative;
+    width: 300px;
+    height: 400px;
+    overflow: hidden;
+}
+.foryou .pic img {
+    transition: all 0.5s;
+}
+.foryou .pic p {
+    position: absolute;
+    top: 0;
+    right: 0;
+    color: #fff;
+    font-size: 22px;
+    opacity: 0;
+    transition: all 0.5s;
+    z-index: 1;
+}
+.pic .box {
+    position: absolute;
+    top: 0;
+    background-color: black;
+    opacity: 0;
+    width: 300px;
+    height: 400px;
+    transition: all 0.5s;
+}
+.foryou {
+    display: flex;
+}
+.foryou .pic:hover p {
+    opacity: 1;
+}
+.foryou .pic:hover .box {
+    opacity: 0.65;
+}
+.foryou .pic:hover img {
+    transform: scale(1.1);
+}
+
+.foryou .introduce {
+    width: 950px;
+    height: 400px;
+    margin-left: 50px;
+}
+.introduce p {
+    font-family: 华文行楷;
+    font-size: 24px;
+    color: #fff;
+}
+.introduce p a {
+    font-family: 华文行楷;
+    font-size: 24px;
+    color: #fff;
+}
+
+
+.hot .title {
+    margin-top: 20px;
+}
+.hot .TV {
+    height: 300px;
+    margin-top: 20px;
+}
+
+.hot .TV ul {
+    display: flex;
+    overflow: hidden;
+}
+.hot .TV li {
+    position: relative;
+    animation: pingyi 30s infinite linear;
+}
+.hot .TV li img {
+
+    height: 300px;
+    width: 500px;
+}
+
+
+@keyframes pingyi {
+    to {
+        transform: translate(-2000px);
+    }
+}
+
+.hot .TV li :hover{
+    transform: scale(1.5);
+}
+
+
+
+.classic .title {
+    margin-top: 20px;
+}
+.classic .title p {
+    line-height: 50px;
+}
+.classic .character {
+    height: 420px;
+
+    margin-top: 20px;
+}
+.classic .character ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+.character li {
+    width: 250px;
+    height: 200px;
+    margin-bottom: 10px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.character li img {
+    width: 112.5px;
+    height: 150px;
+    border-radius: 20px;
+}
+.character li img:hover {
+    transform: scale(1.2);
+}
+
+
+footer {
+    color: #fff;
+}
+
+/* 角色弹窗样式 */
+.character-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1001;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, rgba(59,45,72,0.95) 0%, rgba(89,65,102,0.95) 100%);
+    padding: 30px;
+    border-radius: 15px;
+    width: 80%;
+    max-width: 500px;
+    position: relative;
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    animation: modalFadeIn 0.3s ease-out;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-content h2 {
+    margin: 0 0 15px 0;
+    color: aqua;
+    font-size: 24px;
+}
+
+.modal-content p {
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+.close-button {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #fff;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-button:hover {
+    color: aqua;
+}
+
+#modal-year {
+    color: rgba(255,255,255,0.7);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+#modal-description {
+    font-size: 16px;
+    text-align: justify;
+}
